@@ -1,0 +1,41 @@
+Use Case: Snap3D QR Menu Management Module
+1. Project Overview
+The QR Menu Management Module is a dedicated system within the Snap3D ecosystem designed for restaurants, cafes, and showrooms. It allows businesses to present their products digitally via QR codes, featuring high-quality images and interactive 3D models generated automatically from uploaded photos.
+
+2. Business Objectives
+Modernization: Replace physical menus with interactive digital experiences.
+Engagement: Increase customer interest through 3D/AR visualizations of products.
+Efficiency: Allow instant menu updates (price, availability) without reprinting.
+3. User Roles & Stories
+A. Admin (Business Owner/Manager)
+As an Admin, I want to:
+
+Manage Categories: Create groups like "Appetizers", "Main Courses", "Desserts".
+Manage Items: Add product names, descriptions, and prices.
+Upload Images: Upload product photos.
+Preview GLB: View backend-generated 3D models directly in the dashboard to verify quality.
+Hide/Show Items: Toggle availability without deleting the item.
+B. Customer (The Diner/Visitor)
+As a Customer, I want to:
+
+Access via QR: Scan a code to instantly view the menu on my mobile device.
+Vibrant UI: Experience a premium, fluid interface that is easy to navigate.
+Interactive 3D: View the dish/product in 3D or AR (powered by backend-generated GLB files) to see real scale and detail.
+4. Technical Requirements
+Tech Stack
+Framework: Next.js 15+ (App Router)
+Database: PostgreSQL (via Supabase)
+Storage: Amazon S3 (for Images & GLB files) - Managed via Backend Edge Functions
+Styling: Vanilla CSS (Custom tokens, glassmorphism, advanced animations)
+Key Specifications
+No Inventory: No "stock" count; items are either "Active" or "Inactive".
+Responsive: Mobile-first design is critical for QR scanning.
+Performance: Near-instant load times for images and 3D previews.
+5. User Journey (Flow)
+Setup: Admin logs into the dashboard via Supabase Auth.
+Creation: Admin creates a "Desserts" category.
+Listing: Admin adds "Oreo Cake", enters price, and uploads an image.
+Backend Process: Backend Edge functions detect the new image and generate the OreoCake.glb, storing it in S3.
+Verification: Admin previews the generated 3D model in the dashboard.
+Publication: System provides a URL/QR code for the menu.
+Experience: Customer scans the QR, browses the "Desserts", and views the 3D cake (fetched from S3) in their space.
